@@ -27,26 +27,23 @@ sounds.open.volume  = 0.8;
 sounds.dodge.volume = 0.3;
 sounds.yes.volume   = 0.4;
 
-
 function play(name) {
   const s = sounds[name];
   s.currentTime = 0;
   s.play().catch(() => {});
-  let musicAllowed = true;
+}
 
 function startMusic() {
-  if (musicAllowed && sounds.music.paused) {
-    sounds.music.play().catch(() => {});
-  }
+  if (sounds.music.paused) sounds.music.play().catch(() => {});
 }
 
 // if anything pauses the music, bring it back
 sounds.music.addEventListener('pause', () => {
   setTimeout(startMusic, 100);
 });
-}
+
 // ---------- Text ----------
-labelEl.textContent = '(1)new message from Santa';
+labelEl.textContent = '(1) new message from Santa';
 hint.textContent = "tap the envelope (it's not a virus, promise)";
 title.textContent = 'Will you give me 1 million dollars? HOE HOE HOE 🎅';
 sub.textContent = 'Please im broke 🥺';
@@ -71,7 +68,7 @@ const subLines = [
   'Fun fact: u gay',
   'You could just press the green one, you know.',
   'Santa saw that. Santa writes things down.',
-  'I wil remember this 😒',
+  'I will remember this 😒',
   'The No button has a family to feed, stop chasing it.',
   'This is why u single',
 ];
@@ -96,7 +93,7 @@ envelope.addEventListener('click', () => {
   if (opened) return;
   opened = true;
   play('open');
-  play('music');
+  startMusic();
   envelope.classList.add('opening');
   hint.textContent = 'opening... (please clap)';
   setTimeout(() => {
@@ -109,7 +106,7 @@ envelope.addEventListener('click', () => {
 // ---------- Runaway "No" button ----------
 let noCount = 0;
 let lastDodge = 0;
-const MAX_DODGES = 9;
+const MAX_DODGES = 10;
 
 function dodge(e) {
   if (e) e.preventDefault();
@@ -122,7 +119,7 @@ function dodge(e) {
   // The No button gives up
   if (noCount >= MAX_DODGES) {
     no.remove();
-    sub.textContent = 'The "No" button has resigned because of your stincky ass. Only one option left 🫡';
+    sub.textContent = 'The "No" button has resigned because of your stinky ass. Only one option left 🫡';
     yes.style.fontSize = '1.8rem';
     return;
   }
@@ -156,7 +153,7 @@ document.querySelectorAll('.ctrls i').forEach((btn) => {
     win.classList.remove('shake');
     void win.offsetWidth;
     win.classList.add('shake');
-    sub.textContent = "Nice try. You can't minimize";
+    sub.textContent = "Nice try. You can't minimize this sh*t";
   });
 });
 
@@ -176,9 +173,9 @@ function confetti() {
   }
 }
 
-  yes.addEventListener('click', () => {
+yes.addEventListener('click', () => {
   play('yes');
-  img.src = 'img/happy.jpeg';   // your happy cat (use your exact file name)
+  img.src = 'img/happy.jpeg'; // your happy cat (use your exact file name)
   no.remove();
   $('buttons').classList.add('hidden');
   sub.classList.add('hidden');
