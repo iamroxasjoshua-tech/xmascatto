@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Christmas Letter Animation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div id="bg-snow"></div>
+
+  <div id="envelope-screen">
+    <svg id="envelope" viewBox="0 0 240 170" aria-label="Christmas Letter">
+      <defs>
+        <clipPath id="env-clip">
+          <rect x="6" y="6" width="228" height="150" rx="10" />
+        </clipPath>
+      </defs>
+      <g clip-path="url(#env-clip)">
+        <rect x="6" y="6" width="228" height="150" fill="#fffaf0" />
+        <path d="M6 6 L112 88 L6 156 Z" fill="#f4ebd9" />
+        <path d="M234 6 L128 88 L234 156 Z" fill="#f4ebd9" />
+        <path d="M6 156 L120 80 L234 156 Z" fill="#fffdf7" stroke="#d4af37" stroke-width="4" stroke-linejoin="round" />
+        <path d="M6 6 L120 92 L234 6 Z" fill="#c62828" stroke="#8e0000" stroke-width="3" stroke-linejoin="round" />
+      </g>
+      <rect x="6" y="6" width="228" height="150" rx="10" fill="none" stroke="#d4af37" stroke-width="7" />
+      <circle cx="120" cy="92" r="18" fill="#ffd700" stroke="#b8860b" stroke-width="2" />
+      <polygon points="120,79 124,88 133,89 126,95 128,104 120,99 112,104 114,95 107,89 116,88" fill="#b71c1c" />
+    </svg>
+    <p class="label"><span class="gold">❄</span> <span id="label-text"></span> <span class="gold">❄</span></p>
+    <p class="hint" id="hint"></p>
+  </div>
+
+  <div id="window" class="hidden">
+    <div class="titlebar">
+      <span>XMAS.EXE</span>
+      <div class="ctrls"><i>_</i><i>□</i><i>×</i></div>
+    </div>
+    <div class="festive-bar">🎄 ★ 🎁 ★ 🎄</div>
+    <div class="content">
+      <h1 id="title"></h1>
+      <p id="subtitle" class="sub"></p>
+      <div class="img-wrap">
+        <img id="xmas-img" src="img/1fd0e6a6-3d24-45e4-863b-691c29980f94.jpeg" alt="Cute Christmas Cat">
+      </div>
+      <div id="buttons">
+        <button id="yes" class="btn"> Yes Daddy! </button>
+        <button id="no" class="btn"> Nah </button>
+      </div>
+      <p id="final" class="hidden"></p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script src="js/script.js"></script>
+</body>
+
+</html>
