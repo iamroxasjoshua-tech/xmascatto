@@ -70,7 +70,7 @@ const subLines = [
   'Santa saw that. Santa writes things down.',
   'I will remember this 😒',
   'The No button has a family to feed, stop chasing it.',
-  'damn, sanay ka siguro maghabol...'
+  'damn, sanay ka siguro maghabol...',
   'This is why u single',
 ];
 
