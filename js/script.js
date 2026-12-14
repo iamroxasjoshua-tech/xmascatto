@@ -70,6 +70,10 @@ const subLines = [
   'The cat is judging you right now.',
   'Fun fact: u gay',
   'You could just press the green one, you know.',
+  'Santa saw that. Santa writes things down.',
+  'I wil remember this 😒'
+  'The No button has a family to feed, stop chasing it.',
+  'This is why u single'
 ];
 
 // ---------- Snow ----------
@@ -118,7 +122,7 @@ function dodge(e) {
   // The No button gives up
   if (noCount >= MAX_DODGES) {
     no.remove();
-    sub.textContent = 'The "No" button has resigned. Only one option left 🫡';
+    sub.textContent = 'The "No" button has resigned because of your stincky ass. Only one option left 🫡';
     yes.style.fontSize = '1.8rem';
     return;
   }
