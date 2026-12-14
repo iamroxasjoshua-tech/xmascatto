@@ -71,9 +71,9 @@ const subLines = [
   'Fun fact: u gay',
   'You could just press the green one, you know.',
   'Santa saw that. Santa writes things down.',
-  'I wil remember this 😒'
+  'I wil remember this 😒',
   'The No button has a family to feed, stop chasing it.',
-  'This is why u single'
+  'This is why u single',
 ];
 
 // ---------- Snow ----------
